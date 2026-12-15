@@ -222,18 +222,35 @@ export function SkillSwapProvider({ children }) {
     addToast('Signed out. Switched back to Demo Mode.', 'info');
   };
 
+  const handleSetTemplate = (nextTemplate) => {
+    setTemplate(nextTemplate);
+    if (nextTemplate === 'dark-futuristic') {
+      setDarkMode(true);
+    }
+  };
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => {
+      const next = !prev;
+      if (!next && template === 'dark-futuristic') {
+        setTemplate('premium-saas');
+      }
+      return next;
+    });
+  };
+
   const value = {
     state,
     activeMember,
     activeStats,
     template,
-    setTemplate,
+    setTemplate: handleSetTemplate,
     authUser,
     loginAccount,
     registerAccount,
     logoutAccount,
     darkMode,
-    toggleDarkMode: () => setDarkMode((d) => !d),
+    toggleDarkMode,
     toasts,
     addToast,
     dismissToast,

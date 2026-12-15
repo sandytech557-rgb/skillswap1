@@ -27,18 +27,18 @@
   --ss-secondary: #a855f7;
   --ss-accent: #22d3ee;
   --ss-bg: #050816;
-  --ss-surface: rgba(13, 19, 38, 0.9);
-  --ss-surface-muted: rgba(30, 41, 59, 0.72);
+  --ss-surface: rgba(13, 19, 38, 0.92);
+  --ss-surface-muted: rgba(30, 41, 59, 0.78);
   --ss-text-primary: #f8fafc;
   --ss-text-secondary: #94a3b8;
   --ss-border: rgba(139, 92, 246, 0.35);
   --ss-button-bg: linear-gradient(135deg, #06b6d4, #a855f7);
-  --ss-sidebar-bg: rgba(7, 11, 26, 0.94);
-  --ss-navbar-bg: rgba(10, 15, 34, 0.85);
+  --ss-sidebar-bg: rgba(7, 11, 26, 0.96);
+  --ss-navbar-bg: rgba(10, 15, 34, 0.88);
   --ss-shadow: 0 0 28px -6px rgba(56, 189, 248, 0.25), 0 0 18px -6px rgba(168, 85, 247, 0.25);
   --ss-gradient: linear-gradient(135deg, #090d24 0%, #0f172a 50%, #1e1b4b 100%);
   --ss-radius: 1rem;
-  --ss-badge-bg: rgba(56, 189, 248, 0.15);
+  --ss-badge-bg: rgba(56, 189, 248, 0.16);
   --ss-badge-text: #38bdf8;
 }
 
@@ -82,6 +82,64 @@
   --ss-badge-text: #ea580c;
 }
 
+/* Dark Mode Variants for Each Template */
+html.dark[data-template="premium-saas"] {
+  --ss-primary: #818cf8;
+  --ss-secondary: #a78bfa;
+  --ss-accent: #818cf8;
+  --ss-bg: #0b1120;
+  --ss-surface: #0f172a;
+  --ss-surface-muted: #1e293b;
+  --ss-text-primary: #f8fafc;
+  --ss-text-secondary: #94a3b8;
+  --ss-border: rgba(51, 65, 85, 0.85);
+  --ss-button-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --ss-sidebar-bg: rgba(15, 23, 42, 0.96);
+  --ss-navbar-bg: rgba(15, 23, 42, 0.86);
+  --ss-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  --ss-gradient: linear-gradient(135deg, #0f172a 0%, #111827 50%, #1e1b4b 100%);
+  --ss-badge-bg: rgba(99, 102, 241, 0.2);
+  --ss-badge-text: #a5b4fc;
+}
+
+html.dark[data-template="minimal-modern"] {
+  --ss-primary: #e4e4e7;
+  --ss-secondary: #a1a1aa;
+  --ss-accent: #fafafa;
+  --ss-bg: #09090b;
+  --ss-surface: #18181b;
+  --ss-surface-muted: #27272a;
+  --ss-text-primary: #fafafa;
+  --ss-text-secondary: #a1a1aa;
+  --ss-border: #27272a;
+  --ss-button-bg: linear-gradient(135deg, #3f3f46, #27272a);
+  --ss-sidebar-bg: #111113;
+  --ss-navbar-bg: rgba(17, 17, 19, 0.92);
+  --ss-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --ss-gradient: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+  --ss-badge-bg: #27272a;
+  --ss-badge-text: #e4e4e7;
+}
+
+html.dark[data-template="creative-edtech"] {
+  --ss-primary: #fb923c;
+  --ss-secondary: #f472b6;
+  --ss-accent: #fb923c;
+  --ss-bg: #140c1f;
+  --ss-surface: #1f1330;
+  --ss-surface-muted: #2d1b46;
+  --ss-text-primary: #fdf4ff;
+  --ss-text-secondary: #d8b4fe;
+  --ss-border: rgba(251, 146, 60, 0.3);
+  --ss-button-bg: linear-gradient(135deg, #f97316, #ec4899);
+  --ss-sidebar-bg: rgba(24, 14, 38, 0.96);
+  --ss-navbar-bg: rgba(20, 12, 31, 0.9);
+  --ss-shadow: 0 12px 28px -8px rgba(249, 115, 22, 0.22);
+  --ss-gradient: linear-gradient(135deg, #1f1330 0%, #2e1065 50%, #3b0764 100%);
+  --ss-badge-bg: rgba(249, 115, 22, 0.22);
+  --ss-badge-text: #fdba74;
+}
+
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -116,6 +174,13 @@
     radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.08), transparent 40%);
 }
 
+html.dark[data-template="creative-edtech"] .bg-\[\#F8FAFC\] {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(249, 115, 22, 0.14), transparent 38%),
+    radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.12), transparent 45%);
+}
+
 /* Sidebar & Navbar */
 [data-template] aside {
   background-color: var(--ss-sidebar-bg) !important;
@@ -143,12 +208,32 @@
   box-shadow: var(--ss-shadow);
 }
 
-[data-template="dark-futuristic"] .bg-slate-50,
-[data-template="dark-futuristic"] .bg-slate-100,
-[data-template="dark-futuristic"] .dark\:bg-slate-800 {
+html.dark[data-template] .bg-slate-50,
+html.dark[data-template] .bg-slate-100,
+html.dark[data-template] .dark\:bg-slate-800,
+html.dark[data-template] .dark\:bg-slate-800\/60 {
   background-color: var(--ss-surface-muted) !important;
   border-color: var(--ss-border) !important;
   color: var(--ss-text-primary) !important;
+}
+
+html.dark[data-template] input,
+html.dark[data-template] select,
+html.dark[data-template] textarea {
+  background-color: var(--ss-surface-muted) !important;
+  border-color: var(--ss-border) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+html.dark[data-template] .text-slate-900,
+html.dark[data-template] .text-slate-800,
+html.dark[data-template] .text-slate-700 {
+  color: var(--ss-text-primary) !important;
+}
+
+html.dark[data-template] .text-slate-600,
+html.dark[data-template] .text-slate-500 {
+  color: var(--ss-text-secondary) !important;
 }
 
 /* Hero & Gradient Sections */
