@@ -16,7 +16,6 @@ const TEMPLATE_KEY = 'skillswap_template';
 
 export const DESIGN_TEMPLATES = [
   { id: 'premium-saas', label: 'Premium SaaS' },
-  { id: 'dark-futuristic', label: 'Dark Futuristic' },
   { id: 'minimal-modern', label: 'Minimal Modern' },
   { id: 'creative-edtech', label: 'Creative EdTech' },
 ];
@@ -42,7 +41,9 @@ export function SkillSwapProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const [template, setTemplate] = useState(() => {
     try {
-      return localStorage.getItem(TEMPLATE_KEY) || 'premium-saas';
+      const saved = localStorage.getItem(TEMPLATE_KEY);
+      const validIds = DESIGN_TEMPLATES.map((t) => t.id);
+      return saved && validIds.includes(saved) ? saved : 'premium-saas';
     } catch {
       return 'premium-saas';
     }
@@ -67,7 +68,7 @@ export function SkillSwapProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.template = template;
-    if (darkMode || template === 'dark-futuristic') {
+    if (darkMode) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
@@ -222,35 +223,18 @@ export function SkillSwapProvider({ children }) {
     addToast('Signed out. Switched back to Demo Mode.', 'info');
   };
 
-  const handleSetTemplate = (nextTemplate) => {
-    setTemplate(nextTemplate);
-    if (nextTemplate === 'dark-futuristic') {
-      setDarkMode(true);
-    }
-  };
-
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      if (!next && template === 'dark-futuristic') {
-        setTemplate('premium-saas');
-      }
-      return next;
-    });
-  };
-
   const value = {
     state,
     activeMember,
     activeStats,
     template,
-    setTemplate: handleSetTemplate,
+    setTemplate,
     authUser,
     loginAccount,
     registerAccount,
     logoutAccount,
     darkMode,
-    toggleDarkMode,
+    toggleDarkMode: () => setDarkMode((d) => !d),
     toasts,
     addToast,
     dismissToast,

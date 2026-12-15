@@ -22,26 +22,6 @@
   --ss-badge-text: #4f46e5;
 }
 
-[data-template="dark-futuristic"] {
-  --ss-primary: #38bdf8;
-  --ss-secondary: #a855f7;
-  --ss-accent: #22d3ee;
-  --ss-bg: #050816;
-  --ss-surface: rgba(13, 19, 38, 0.92);
-  --ss-surface-muted: rgba(30, 41, 59, 0.78);
-  --ss-text-primary: #f8fafc;
-  --ss-text-secondary: #94a3b8;
-  --ss-border: rgba(139, 92, 246, 0.35);
-  --ss-button-bg: linear-gradient(135deg, #06b6d4, #a855f7);
-  --ss-sidebar-bg: rgba(7, 11, 26, 0.96);
-  --ss-navbar-bg: rgba(10, 15, 34, 0.88);
-  --ss-shadow: 0 0 28px -6px rgba(56, 189, 248, 0.25), 0 0 18px -6px rgba(168, 85, 247, 0.25);
-  --ss-gradient: linear-gradient(135deg, #090d24 0%, #0f172a 50%, #1e1b4b 100%);
-  --ss-radius: 1rem;
-  --ss-badge-bg: rgba(56, 189, 248, 0.16);
-  --ss-badge-text: #38bdf8;
-}
-
 [data-template="minimal-modern"] {
   --ss-primary: #18181b;
   --ss-secondary: #3f3f46;
@@ -159,12 +139,6 @@ html.dark[data-template="creative-edtech"] {
   background-color: var(--ss-bg) !important;
   color: var(--ss-text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-[data-template="dark-futuristic"] .bg-\[\#F8FAFC\] {
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.14), transparent 40%);
 }
 
 [data-template="creative-edtech"] .bg-\[\#F8FAFC\] {

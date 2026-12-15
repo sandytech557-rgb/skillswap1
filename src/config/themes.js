@@ -4,11 +4,6 @@ export const THEMES = {
     label: 'Premium SaaS',
     description: 'Professional purple & white with soft gradients and glassmorphism',
   },
-  'dark-futuristic': {
-    id: 'dark-futuristic',
-    label: 'Dark Futuristic',
-    description: 'Deep navy/black with neon cyan & purple glowing accents',
-  },
   'minimal-modern': {
     id: 'minimal-modern',
     label: 'Minimal Modern',
